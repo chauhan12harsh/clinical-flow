@@ -43,6 +43,7 @@ export default function DashboardPage(){
  useEffect(()=>{if(ready&&!user)router.replace("/")},[ready,user,router]);
  useEffect(()=>{if(user)void load()},[user,load]);
  useEffect(()=>{if(!notice)return;const timer=window.setTimeout(()=>setNotice(""),3000);return()=>window.clearTimeout(timer)},[notice]);
+ useEffect(()=>{if(!error)return;const timer=window.setTimeout(()=>setError(""),3000);return()=>window.clearTimeout(timer)},[error]);
  useEffect(()=>{if(user&&!allowed.includes(section))setSection("overview")},[user,allowed,section]);
  const rows:Row[]=section==="patients"?patients:section==="doctors"?doctors:section==="encounters"?encounters:section==="medications"?medications:section==="prescriptions"?prescriptions:[];
  const filtered=useMemo(()=>{const q=search.trim().toLowerCase();return q?rows.filter(x=>JSON.stringify(x).toLowerCase().includes(q)):rows},[rows,search]);

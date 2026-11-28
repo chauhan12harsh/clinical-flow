@@ -25,23 +25,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    try {
-      const token = localStorage.getItem(TOKEN_KEY);
-      const rawUser = localStorage.getItem(USER_KEY);
-      if (token && rawUser) {
-        const parsed = JSON.parse(rawUser) as AuthUser;
-        if (parsed.email && isRole(parsed.role)) setUser(parsed);
-        else {
-          localStorage.removeItem(TOKEN_KEY);
-          localStorage.removeItem(USER_KEY);
+    const timer = window.setTimeout(() => {
+      try {
+        const token = localStorage.getItem(TOKEN_KEY);
+        const rawUser = localStorage.getItem(USER_KEY);
+        if (token && rawUser) {
+          const parsed = JSON.parse(rawUser) as AuthUser;
+          if (parsed.email && isRole(parsed.role)) setUser(parsed);
+          else {
+            localStorage.removeItem(TOKEN_KEY);
+            localStorage.removeItem(USER_KEY);
+          }
         }
+      } catch {
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(USER_KEY);
+      } finally {
+        setReady(true);
       }
-    } catch {
-      localStorage.removeItem(TOKEN_KEY);
-      localStorage.removeItem(USER_KEY);
-    } finally {
-      setReady(true);
-    }
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   const persist = useCallback((result: AuthResponse) => {

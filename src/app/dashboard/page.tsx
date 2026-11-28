@@ -29,7 +29,7 @@ export default function DashboardPage(){
  const [modal,setModal]=useState<"create"|"edit"|"details"|null>(null),[selected,setSelected]=useState<Row|null>(null),[form,setForm]=useState<Record<string,string>>({});
  const [detailPrescriptions,setDetailPrescriptions]=useState<Prescription[]>([]),[detailLoading,setDetailLoading]=useState(false);
  const [medicationSearch,setMedicationSearch]=useState(""),[prescriptionItems,setPrescriptionItems]=useState<DraftPrescriptionItem[]>([]);
- const allowed=user?nav[user.role]:[];
+ const allowed=useMemo(()=>user?nav[user.role]:[],[user]);
  const canCreate=!!user&&((section==="patients"&&["ADMIN","RECEPTIONIST"].includes(user.role))||(section==="doctors"&&user.role==="ADMIN")||section==="encounters"||(section==="medications"&&user.role==="ADMIN")||(section==="prescriptions"&&["ADMIN","DOCTOR"].includes(user.role)));
  const canEdit=!!user&&((section==="patients"&&["ADMIN","RECEPTIONIST"].includes(user.role))||(section==="doctors"&&user.role==="ADMIN")||section==="encounters"||(section==="medications"&&user.role==="ADMIN"));
  const load=useCallback(async()=>{
@@ -41,11 +41,11 @@ export default function DashboardPage(){
   const results=await Promise.allSettled(jobs);const failed=results.find(x=>x.status==="rejected") as PromiseRejectedResult|undefined;if(failed)setError(getApiError(failed.reason));setLoading(false);
  },[user]);
  useEffect(()=>{if(ready&&!user)router.replace("/")},[ready,user,router]);
- useEffect(()=>{if(user)void load()},[user,load]);
+ useEffect(()=>{if(!user)return;const timer=window.setTimeout(()=>void load(),0);return()=>window.clearTimeout(timer)},[user,load]);
  useEffect(()=>{if(!notice)return;const timer=window.setTimeout(()=>setNotice(""),3000);return()=>window.clearTimeout(timer)},[notice]);
  useEffect(()=>{if(!error)return;const timer=window.setTimeout(()=>setError(""),3000);return()=>window.clearTimeout(timer)},[error]);
- useEffect(()=>{if(user&&!allowed.includes(section))setSection("overview")},[user,allowed,section]);
- const rows:Row[]=section==="patients"?patients:section==="doctors"?doctors:section==="encounters"?encounters:section==="medications"?medications:section==="prescriptions"?prescriptions:[];
+ useEffect(()=>{if(!user||allowed.includes(section))return;const timer=window.setTimeout(()=>setSection("overview"),0);return()=>window.clearTimeout(timer)},[user,allowed,section]);
+ const rows=useMemo<Row[]>(()=>section==="patients"?patients:section==="doctors"?doctors:section==="encounters"?encounters:section==="medications"?medications:section==="prescriptions"?prescriptions:[],[section,patients,doctors,encounters,medications,prescriptions]);
  const filtered=useMemo(()=>{const q=search.trim().toLowerCase();return q?rows.filter(x=>JSON.stringify(x).toLowerCase().includes(q)):rows},[rows,search]);
  if(!ready||!user)return <main className="auth-loading"><Spinner/> Loading your workspace…</main>;
  const update=(key:string,value:string)=>setForm(old=>({...old,[key]:value}));

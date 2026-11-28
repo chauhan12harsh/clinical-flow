@@ -30,3 +30,7 @@ html, body { height: 100%; overflow: hidden; }
   .logout-button { padding: 9px 4px; font-size: 0; }
   .logout-button span { display: none; }
 }
+
+.table-link{padding:0;border:0;background:transparent;color:inherit;text-align:left}.table-link:hover strong{color:#176b58;text-decoration:underline}
+.detail-content{display:flex;flex-direction:column;gap:14px}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.detail-grid>div{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #edf1ee;border-radius:9px;min-width:0}.detail-grid small,.detail-medicine-list small{color:#84938b;font-size:9px}.detail-grid strong{font-size:11px;overflow-wrap:anywhere}.detail-grid span{font-size:9px;color:#839188}.detail-grid p{margin:0;font-size:11px;color:#56675e}.detail-wide{grid-column:1/-1}.detail-content h3{margin:4px 0 0;font-size:13px}.detail-section-heading{display:flex;justify-content:space-between;align-items:center}.detail-section-heading span,.detail-muted{font-size:10px;color:#84938b}.detail-medicine-list{display:flex;flex-direction:column;gap:8px}.detail-medicine-list article{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #edf1ee;border-radius:9px}.detail-medicine-list article strong{font-size:11px}.detail-medicine-list article span{font-size:10px;color:#5d7166}
+@media(max-width:720px){.detail-grid{grid-template-columns:1fr}.detail-wide{grid-column:auto}}

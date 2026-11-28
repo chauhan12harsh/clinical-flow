@@ -28,7 +28,9 @@ public class Medication extends BaseEntity {
 
     private String description;
 
+    @Column(nullable = false)
     private String strength;
 
+    @Column(nullable = false)
     private String form;
 }

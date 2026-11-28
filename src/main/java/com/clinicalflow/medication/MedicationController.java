@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,6 +21,7 @@ public class MedicationController {
 
     private final MedicationService medicationService;
 
+    @PreAuthorize("hasAnyRole('ADMIN')")
     @PostMapping
     public ResponseEntity<ApiResponse<MedicationResponse>> createMedication(
             @Valid @RequestBody MedicationRequest request) {
@@ -31,6 +33,7 @@ public class MedicationController {
                 ));
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR')")
     @GetMapping
     public ResponseEntity<ApiResponse<List<MedicationResponse>>> getAllMedications() {
 
@@ -42,6 +45,7 @@ public class MedicationController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR')")
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<MedicationResponse>> getMedicationById(
             @PathVariable UUID id) {
@@ -54,6 +58,7 @@ public class MedicationController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN')")
     @PatchMapping("/{id}")
     public ResponseEntity<ApiResponse<MedicationResponse>> updateMedication(
             @PathVariable UUID id,
@@ -67,6 +72,7 @@ public class MedicationController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR')")
     @GetMapping("/search")
     public ResponseEntity<ApiResponse<List<MedicationResponse>>> searchMedications(
             @RequestParam String name) {

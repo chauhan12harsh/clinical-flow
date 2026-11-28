@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,6 +16,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/patients")
+@PreAuthorize("hasAnyRole('ADMIN','RECEPTIONIST')")
 @RequiredArgsConstructor
 public class PatientController {
 
@@ -41,6 +43,7 @@ public class PatientController {
                 ));
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST')")
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<PatientResponse>> getPatientById(
             @PathVariable UUID id) {
@@ -55,7 +58,7 @@ public class PatientController {
     @PatchMapping("/{id}")
     public ResponseEntity<ApiResponse<PatientResponse>> updatePatient(
             @PathVariable UUID id,
-            @RequestBody PatientUpdateRequest request) {
+            @Valid @RequestBody PatientUpdateRequest request) {
 
         return ResponseEntity.ok(
                 ApiResponse.success(

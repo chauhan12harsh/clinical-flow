@@ -16,5 +16,10 @@ spring:
       hibernate:
         format_sql: true
 
+app:
+  jwt:
+    secret: <jwt-secret>
+    expiration-ms: 3600000
+
 server:
   port: 7000

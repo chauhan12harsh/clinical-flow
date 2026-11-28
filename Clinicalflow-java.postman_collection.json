@@ -1,0 +1,963 @@
+{
+  "info": {
+    "_postman_id": "58b1c044-fddf-47ae-aa4c-3b434ea707d7",
+    "name": "Clinicalflow-java",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57478474"
+  },
+  "item": [
+    {
+      "name": "Patient",
+      "item": [
+        {
+          "name": "CreatePatient",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\": \"Rahul\",\r\n    \"lastName\": \"Sharma\",\r\n    \"dateOfBirth\": \"1998-05-15\",\r\n    \"gender\": \"MALE\",\r\n    \"phoneNumber\": \"9876543210\",\r\n    \"email\": \"rahul@example.com\",\r\n    \"address\": \"Raipur, Chhattisgarh\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:7000/api/v1/patients",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "patients"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAllPatients",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/patients",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "patients"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetPatientById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/patients/cba94f52-442f-4e03-8086-e0ecc0dca46b",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "patients",
+                "cba94f52-442f-4e03-8086-e0ecc0dca46b"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdatePatient",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    // \"firstName\": \"Rahul\",\r\n    // \"lastName\": \"Sharma\",\r\n    // \"dateOfBirth\": \"1999-05-15\",\r\n    // \"gender\": \"MALE\",\r\n    // \"phoneNumber\": \"9876543210\",\r\n    // \"email\": \"rahul@sharma.com\",\r\n    \"address\": \"bhilai, Chhattisgarh\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:7000/api/v1/patients/cba94f52-442f-4e03-8086-e0ecc0dca46b",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "patients",
+                "cba94f52-442f-4e03-8086-e0ecc0dca46b"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Doctor",
+      "item": [
+        {
+          "name": "CreateDoctor",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\": \"Amit\",\r\n    \"lastName\": \"Verma\",\r\n    \"specialization\": \"Cardiology\",\r\n    \"email\": \"amit@clinicalflow.com\",\r\n    \"phoneNumber\": \"9876543210\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:7000/api/v1/doctors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "doctors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateDoctor",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"specialization\": \"Interventional Cardiology\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:7000/api/v1/doctors/3f0fe801-8123-48c5-b38f-aed7d6209521",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "doctors",
+                "3f0fe801-8123-48c5-b38f-aed7d6209521"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetDoctor",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/doctors/3f0fe801-8123-48c5-b38f-aed7d6209521",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "doctors",
+                "3f0fe801-8123-48c5-b38f-aed7d6209521"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAllDoctors",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/doctors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "doctors"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Encounter",
+      "item": [
+        {
+          "name": "CreateEncounter",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"patientId\": \"{{patientId}}\",\r\n    \"doctorId\":  \"{{doctorId}}\",\r\n    \"visitDate\": \"2026-11-28T10:30:00\",\r\n    \"reason\": \"Fever and headache\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:7000/api/v1/encounters",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "encounters"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAllEncounters",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/encounters",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "encounters"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetEncounterByPatientId",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/encounters/patient/{{patientId}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "encounters",
+                "patient",
+                "{{patientId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetEncountersByDoctorId",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/encounters/doctor/{{doctorId}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "encounters",
+                "doctor",
+                "{{doctorId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetEncounterById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/encounters/{{encounterId}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "encounters",
+                "{{encounterId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateEncounter",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"diagnosis\": \"Viral fever\",\r\n    \"status\": \"COMPLETED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:7000/api/v1/encounters/{{encounterId}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "encounters",
+                "{{encounterId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateEncounterStatus",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/encounters/{{encounterId}}/status/IN_PROGRESS",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "encounters",
+                "{{encounterId}}",
+                "status",
+                "IN_PROGRESS"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Medication",
+      "item": [
+        {
+          "name": "CreateMedication",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"medicationName\": \"Paracetamol\",\r\n    \"description\": \"Used to relieve pain and fever\",\r\n    \"strength\": \"500 mg\",\r\n    \"form\": \"Tablet\"\r\n}\r\n\r\n// {\r\n//     \"medicationName\": \"Cetirizine\",\r\n//     \"description\": \"Used to relieve allergy symptoms\",\r\n//     \"strength\": \"10 mg\",\r\n//     \"form\": \"Tablet\"\r\n// }\r\n\r\n// {\r\n//     \"medicationName\": \"Dextromethorphan\",\r\n//     \"description\": \"Used for cough relief\",\r\n//     \"strength\": \"10 mg/5 ml\",\r\n//     \"form\": \"Syrup\"\r\n// }\r\n\r\n// {\r\n//     \"medicationName\": \"Amoxicillin\",\r\n//     \"description\": \"Antibiotic medication\",\r\n//     \"strength\": \"500 mg\",\r\n//     \"form\": \"Capsule\"\r\n// }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:7000/api/v1/medications",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "medications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAllMedications",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/medications",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "medications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetMedicationById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/medications/5cdd1675-2bdf-4902-8356-fd5dc82e5deb",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "medications",
+                "5cdd1675-2bdf-4902-8356-fd5dc82e5deb"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateMedication",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"strength\": \"650 mg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:7000/api/v1/medications/5cdd1675-2bdf-4902-8356-fd5dc82e5deb",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "medications",
+                "5cdd1675-2bdf-4902-8356-fd5dc82e5deb"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SearchMedication",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/medications/search?name=para",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "medications",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "para"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Prescription",
+      "item": [
+        {
+          "name": "CreatePresscription",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"encounterId\": \"{{encounterId}}\",\r\n  \"notes\": \"Take medications as prescribed\",\r\n  \"items\": [\r\n    {\r\n      \"medicationId\": \"1989f46b-aee8-43f5-8dc9-c64b88074068\",\r\n      \"dosage\": \"1 tablet\",\r\n      \"frequency\": \"Twice daily\",\r\n      \"duration\": \"3 days\",\r\n      \"instructions\": \"Take after meals\"\r\n    },\r\n    {\r\n      \"medicationId\": \"5cdd1675-2bdf-4902-8356-fd5dc82e5deb\",\r\n      \"dosage\": \"1 tablet\",\r\n      \"frequency\": \"Once daily\",\r\n      \"duration\": \"5 days\",\r\n      \"instructions\": \"Take before sleeping\"\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:7000/api/v1/prescriptions",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "prescriptions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAllPrescriptions",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/prescriptions",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "prescriptions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetPrescriptionById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/prescriptions/d15331f9-0ecc-41cc-95f2-8d6455704806",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "prescriptions",
+                "d15331f9-0ecc-41cc-95f2-8d6455704806"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetPrescriptionByEncounter",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:7000/api/v1/prescriptions/encounter/{{encounterId}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "prescriptions",
+                "encounter",
+                "{{encounterId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"doctor@clinicalflow.com\",\r\n    \"password\": \"doctor@123\"\r\n}\r\n\r\n// {\r\n//     \"email\": \"recep@clinicalflow.com\",\r\n//     \"password\": \"recep@123\"\r\n// }\r\n\r\n// {\r\n    // \"email\": \"admin@clinicalflow.com\",\r\n    // \"password\": \"Admin@123\"\r\n// }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:7000/api/v1/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\r\nconst response = pm.response.json();\r\n\r\nif (pm.response.code === 200 && response.success && response.data?.accessToken) {\r\n    pm.environment.set(\"accessToken\", response.data.accessToken);\r\n    console.log(\"Access token saved successfully.\");\r\n} else {\r\n    console.error(\"Login failed or access token not found.\");\r\n}\r\n"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "// {\r\n//     \"email\": \"doctor@clinicalflow.com\",\r\n//     \"password\": \"doctor@123\"\r\n// }\r\n\r\n{\r\n    \"email\": \"recep@clinicalflow.com\",\r\n    \"password\": \"recep@123\"\r\n}\r\n\r\n// {\r\n    // \"email\": \"admin@clinicalflow.com\",\r\n    // \"password\": \"Admin@123\"\r\n// }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:7000/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "7000",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -13,10 +13,13 @@ import java.time.LocalDateTime;
 @Setter
 public class EncounterUpdateRequest {
 
+    @NotBlank
     private LocalDateTime visitDate;
 
+    @NotBlank
     private String reason;
 
+    @NotBlank
     private String diagnosis;
 
 }

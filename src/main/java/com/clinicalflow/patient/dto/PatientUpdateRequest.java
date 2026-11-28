@@ -20,10 +20,5 @@ public class PatientUpdateRequest {
 
     private String gender;
 
-    private String phoneNumber;
-
-    @Email(message = "Invalid email address")
-    private String email;
-
     private String address;
 }

@@ -59,6 +59,17 @@ public class MedicationService {
             UUID id,
             MedicationUpdateRequest request) {
 
+        if (medicationRepository
+                .existsByMedicationNameIgnoreCaseAndStrengthIgnoreCaseAndFormIgnoreCase(
+                        request.getMedicationName(),
+                        request.getStrength(),
+                        request.getForm())) {
+
+            throw new IllegalArgumentException(
+                    "This medication already exists with the same strength and form"
+            );
+        }
+
         Medication medication = findMedication(id);
 
         if (request.getMedicationName() != null) {

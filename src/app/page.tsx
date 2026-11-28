@@ -36,7 +36,7 @@ export default function Home() {
       <div className="visual-copy"><span className="eyebrow">A BETTER WAY TO CARE</span><h1>Every detail of care, <em>in sync.</em></h1><p>One calm, connected workspace for the people who make better care happen.</p>
         <div className="visual-stat"><div className="stat-orbit">✚</div><div><strong>Care starts with clarity.</strong><span>Patients, clinicians and teams — together.</span></div></div>
       </div>
-      <div className="visual-footer">CLINICALFLOW HEALTH SYSTEM <span>01 — 03</span></div>
+      <div className="visual-footer">CLINICALFLOW HEALTH SYSTEM</div>
     </section>
     <section className="auth-panel">
       <div className="auth-top"><span>Welcome to your workspace</span><span className="secure"><i /> Secure access</span></div>
